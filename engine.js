@@ -87,7 +87,7 @@
     const status = opts.onStatus || function () {};
     const root = opts.root || document.baseURI;
     const binUrl = (n) => new URL('bin/' + n + '.b64.txt', root).href;
-    const mpBase = new URL('mp/', root).href;
+    const mpBase = new URL('./', root).href;
     const modelName = complexity === 0 ? 'pose_landmark_lite.tflite' : 'pose_landmark_full.tflite';
     const names = ['pose_web.binarypb', 'pose_solution_packed_assets.data', modelName];
     // On an ordinary website the real binary files sit beside the page in mp/ and load normally.
