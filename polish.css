@@ -1,0 +1,9 @@
+/* LensD polish: one motion curve, quieter borders, one focus ring, larger touch targets. Loaded after the other styles. */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--dur:.25s}
+.btn,.tab,.liftopt,.chip,.tile,.stepcard,.plan,.faq,.jump a,.lp-nav a,.unit-toggle button{transition-duration:var(--dur);transition-timing-function:var(--ease)}
+.stepcard,.plan,.faq,.checkpanel,.panel,.histchart{border-color:rgba(255,255,255,.1)}
+:focus-visible{outline:2px solid #C6FF00;outline-offset:3px}
+.btn:focus-visible,.tab:focus-visible,.liftopt:focus-visible{outline-offset:2px}
+@media (pointer:coarse){.btn,.btn.small,.tab,.chip,.unit-toggle button,.textbtn,.stepback{min-height:44px}.lp-nav a,.menu-panel a{min-height:44px}}
+@media (min-width:1600px){.wrap{max-width:1280px}.lp-head p,.stepcard p,.coach p{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.btn,.tab,.liftopt,.chip,.tile,.stepcard,.plan,.faq,.jump a{transition:none}}

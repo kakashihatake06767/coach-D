@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade a lift | LensD</title>
+<meta name="theme-color" content="#0b0304">
+<meta name="color-scheme" content="dark light">
+<script id="ld-theme-early">(function(){var h=document.documentElement,t=null;try{t=localStorage.getItem('cd-theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
+h.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F6F1EB':'#0b0304')})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23150508'/%3E%3Cg transform='translate(2.4 2.4) scale(.85)' fill='none'%3E%3Ccircle cx='16' cy='16' r='13' stroke='white' stroke-width='2.2'/%3E%3Cpath d='M12.5 10v12h3.2a6 6 0 0 0 0-12z' fill='white'/%3E%3Ccircle cx='23' cy='9.5' r='1.9' fill='%23c6ff00'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="polish.css">
+<style>.mark circle[fill="#c6ff00"]{animation:dotBlink 1.4s ease-in-out infinite}@keyframes dotBlink{0%,100%{opacity:1;filter:drop-shadow(0 0 3px #c6ff00) drop-shadow(0 0 8px #c6ff00)}50%{opacity:.1;filter:drop-shadow(0 0 0 #c6ff00)}}.mark circle[fill="#c6ff00"]{filter:drop-shadow(0 0 3px #c6ff00) drop-shadow(0 0 8px #c6ff00)}@media (prefers-reduced-motion:reduce){.mark circle[fill="#c6ff00"]{animation:none}}body:has(#modal:not([hidden])) .backcd{visibility:hidden}.backcd{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--txt);border:1px solid var(--gline2);background:var(--glass-strong);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 30px -12px rgba(15,1,3,.85)}@media (hover:hover){.backcd:hover{border-color:#FF7A1A;color:#fff}}.backcd{color:#FF7A1A;border-color:#F76701;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 .5rem rgba(247,103,1,.8),0 0 1.4rem rgba(247,103,1,.6),0 0 2.6rem rgba(247,103,1,.4);animation:bkGlow 3.2s ease-in-out infinite}.backcd svg{filter:drop-shadow(0 0 3px #F76701) drop-shadow(0 0 8px rgba(247,103,1,.8))}@keyframes bkGlow{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.75}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.backcd{animation:none}}.backcd{color:#fff;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.04);box-shadow:none;animation:none;transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease}.backcd svg{filter:none;stroke:#fff;stroke-width:1.6}@media (hover:hover){.backcd:hover,.backcd:focus-visible{color:#fff;border-color:#F76701;background:rgba(247,103,1,.5);box-shadow:0 0 .6rem rgba(247,103,1,.95),0 0 1.6rem rgba(247,103,1,.75),0 0 3rem rgba(247,103,1,.5),inset 0 0 1.1rem rgba(247,103,1,.65)}}</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" id="brandBtn" href="index.html" aria-label="LensD home"><svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2.2"/><path d="M12.5 10v12h3.2a6 6 0 0 0 0-12z" fill="currentColor"/><circle cx="23" cy="9.5" r="1.9" fill="#c6ff00"/></svg><b>Lens<i>D</i></b></a>
+    <nav class="top-actions" aria-label="Main">
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to Day mode" title="Day mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8 8 0 1 1 9.8 4a6.5 6.5 0 0 0 10.2 10.2z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+      <button class="textbtn" id="histBtn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <span id="histLabel">History</span>
+      </button>
+      <a class="btn primary small" id="ctaTop" href="https://wa.me/919714400025" target="_blank" rel="noopener">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- GUIDED START -->
+<section id="screen-start" class="start">
+  <div class="stepper">
+    <button class="stepback" hidden id="wizBack" type="button" aria-label="Back one step">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back
+    </button>
+    <div class="stepbar" id="stepbar" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <span class="steptxt" id="stepTxt" aria-live="polite">Step 1 of 3</span>
+  </div>
+
+  <div id="startErr" class="notice" hidden role="alert"></div>
+
+  <!-- Step 1: lift -->
+  <div class="step" id="step1">
+    <div id="recent" class="recent" hidden>
+      <div><span class="fine">Last graded set</span><b id="recentText"></b></div>
+      <button class="btn small" id="recentBtn" type="button">History</button>
+    </div>
+    <h1>What are you lifting?</h1>
+    <p class="lede">Pick the lift you filmed. Each one is checked on the points that matter most for it.</p>
+    <div class="liftlist" role="group" aria-label="Lift">
+      <button class="liftopt" type="button" data-lift="bench" aria-pressed="true">
+        <svg class="pic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 49h48" opacity=".35"/><path d="M8 39h34M12 39v10M38 39v10"/><circle cx="12" cy="31.5" r="3.4"/><path d="M17 34h17l8-5 3 18M23 34v-7.5"/><circle cx="23" cy="20" r="6.5" fill="currentColor" fill-opacity=".2" stroke-width="2"/></svg>
+        <div><b>Bench press</b><span class="d">Bar depth, lockout, forearm angle, hips and lowering speed.</span></div>
+        <span class="tick" aria-hidden="true"></span>
+      </button>
+      <button class="liftopt" type="button" data-lift="squat" aria-pressed="false">
+        <svg class="pic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 49h48" opacity=".35"/><circle cx="25" cy="15" r="7" fill="currentColor" fill-opacity=".2" stroke-width="2"/><circle cx="31" cy="8" r="3.3"/><path d="M27 14L20 31l15 2-5 14M26 47h12"/></svg>
+        <div><b>Squat</b><span class="d">Depth, bar over the foot, heels, rise and lowering speed.</span></div>
+        <span class="tick" aria-hidden="true"></span>
+      </button>
+      <button class="liftopt" type="button" data-lift="deadlift" aria-pressed="false">
+        <svg class="pic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 49h48" opacity=".35"/><circle cx="33" cy="40" r="8.5" fill="currentColor" fill-opacity=".2" stroke-width="2"/><circle cx="40" cy="12" r="3.3"/><path d="M34 18L21 29l6 9-6 10M33 18l-1 15M17 48h10"/></svg>
+        <div><b>Deadlift</b><span class="d">Lockout, bar closeness, hips and chest, lean and lowering.</span></div>
+        <span class="tick" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Step 2: phone setup -->
+  <div class="step" id="step2" hidden>
+    <h1>Set up your phone</h1>
+    <p class="lede">A clean side view is the biggest factor in an accurate grade. Two minutes of setup is worth it.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 200" role="img" aria-label="View from above. The phone stands side-on to the lifter, about 2.5 metres away. Filming from the front or at an angle is marked wrong.">
+        <text class="dt" x="12" y="20">Seen from above</text>
+        <g class="wrong">
+          <path class="cone" d="M96 54L70 98H122Z"/>
+          <rect class="cam" x="84" y="34" width="24" height="20" rx="4"/>
+          <g transform="translate(128 40)"><circle class="badge-no" r="10"/><path class="badge-x" d="M-3.6-3.6l7.2 7.2M3.6-3.6l-7.2 7.2"/></g>
+        </g>
+        <g class="wrong">
+          <path class="cone" d="M236 52L146 133L127 103Z"/>
+          <g transform="rotate(158 236 50)"><rect class="cam" x="212" y="40" width="24" height="20" rx="4"/></g>
+          <g transform="translate(262 34)"><circle class="badge-no" r="10"/><path class="badge-x" d="M-3.6-3.6l7.2 7.2M3.6-3.6l-7.2 7.2"/></g>
+        </g>
+        <path class="cone" style="fill:rgba(198,255,0,.14)" d="M250 138L128 118V158Z"/>
+        <rect class="cam" x="250" y="128" width="26" height="20" rx="4"/>
+        <g transform="translate(288 120)"><circle class="badge-ok" r="10"/><path class="badge-p" d="M-4.2.4l2.8 2.8 5.6-6"/></g>
+        <path class="dist" d="M128 178H250M128 173v10M250 173v10"/>
+        <text class="dm" x="189" y="196" text-anchor="middle">about 2.5 m</text>
+        <text class="dl" x="263" y="160" text-anchor="middle">Side-on</text>
+        <ellipse class="body" cx="96" cy="138" rx="28" ry="10"/>
+        <circle class="body" cx="96" cy="138" r="8"/>
+        <path class="arrow" d="M96 122V98M89 105l7-7 7 7"/>
+        <text class="dl" x="96" y="170" text-anchor="middle">Lifter</text>
+      </svg>
+      <figcaption>Film from the side. Not from the front or at an angle.</figcaption>
+    </figure>
+    <ul class="checklist">
+      <li>
+        <span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg></span>
+        <div><b>Phone at hip height</b><span>Lean it on something solid or use a tripod. Keep it still.</span></div>
+      </li>
+      <li>
+        <span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></span>
+        <div><b>Whole body in frame</b><span>Head to feet and the bar, from the first rep to the last.</span></div>
+      </li>
+      <li>
+        <span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span>
+        <div><b>Good light</b><span>Wear something that stands out from the background.</span></div>
+      </li>
+      <li>
+        <span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+        <div><b>Start early, stop late</b><span>Press record before the first rep and stop after the last. Three to eight reps works best.</span></div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Step 3: details and video -->
+  <div class="step" id="step3" hidden>
+    <h1>Add your set</h1>
+    <p class="lede">Up to 60 seconds. The video is read on your phone and is never uploaded.</p>
+    <div class="fields">
+      <div class="field">
+        <div class="lbl"><label for="height" id="heightLbl">Your height</label>
+          <span class="unit-toggle" role="group" aria-label="Height unit"><button id="unitCm" type="button" aria-pressed="true">cm</button><button id="unitFt" type="button" aria-pressed="false">ft in</button></span>
+        </div>
+        <div class="inwrap" id="heightCmBox"><input id="height" type="number" inputmode="decimal" min="120" max="230" placeholder="175" aria-describedby="heightErr"><span class="unit">cm</span></div>
+        <div class="twin" id="heightFtBox" hidden><div class="inwrap"><input id="heightFt" type="number" inputmode="numeric" min="3" max="7" placeholder="5" aria-label="Feet" aria-describedby="heightErr"><span class="unit">ft</span></div><div class="inwrap"><input id="heightIn" type="number" inputmode="decimal" min="0" max="11.9" placeholder="9" aria-label="Inches" aria-describedby="heightErr"><span class="unit">in</span></div></div>
+      </div>
+      <div class="field">
+        <div class="lbl"><label for="load">Weight lifted</label><small>optional</small></div>
+        <div class="inwrap"><input id="load" type="number" inputmode="decimal" min="0" max="600" placeholder="100"><span class="unit">kg</span></div>
+      </div>
+    </div>
+    <p class="fielderr" id="heightErr" role="alert" hidden></p>
+    <p class="fine" id="heightHint">Height sets the scale for every distance and speed. Use the lifter&rsquo;s real height.</p>
+    <div class="addvideo">
+      <button class="btn primary big" id="recordBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2L8 5h8l1.5 2h2A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.5"/></svg>Record a set</button>
+      <button class="btn big" id="uploadBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload a video</button>
+    </div>
+    <input class="sr" id="fileRecord" type="file" accept="video/*" capture="environment" tabindex="-1" aria-hidden="true">
+    <input class="sr" id="fileUpload" type="file" accept="video/*" tabindex="-1" aria-hidden="true">
+    <details class="opt">
+      <summary>Options</summary>
+      <label><input id="fast" type="checkbox"><span>Faster analysis with a lighter model. Slightly less accurate.</span></label>
+      <p class="fine">Bar speed is estimated from the wrist (bench, deadlift) or shoulder (squat), not a detected barbell. Scores are coaching guidance from camera angles and distances. They do not replace a coach watching the set.</p>
+    </details>
+  </div>
+
+  <div class="actionbar" id="actionbar">
+    <button class="btn primary big" id="nextBtn" type="button">Continue</button>
+  </div>
+</section>
+
+<!-- READING THE VIDEO -->
+<section id="screen-busy" class="busy" hidden>
+  <div>
+    <h1 id="busyTitle">Reading your set</h1>
+    <p class="lede" id="busyText" aria-live="polite">Starting</p>
+  </div>
+  <div class="busyframe"><canvas id="procCanvas" width="320" height="480"></canvas></div>
+  <div class="progress"><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="busyBar"></i></div><span id="busyPct">0%</span></div>
+  <p class="fine center">Keep this screen open until it finishes.</p>
+  <button class="btn ghost" id="cancelBtn" type="button">Cancel</button>
+</section>
+
+<!-- RESULT -->
+<section id="screen-result" hidden>
+  <div class="seg-tabs" role="tablist">
+    <button class="tab" role="tab" id="tabSet" aria-selected="true" type="button">Results</button>
+    <button class="tab" role="tab" id="tabReplay" aria-selected="false" type="button">Replay</button>
+  </div>
+
+  <div id="viewSet"></div>
+
+  <div id="viewReplay" class="replay" hidden>
+    <div class="replay-main">
+      <div class="rephead">
+        <div><h2 id="hLift">Bench press</h2><p id="hSub">side view</p></div>
+        <div class="mini" aria-live="off"><span class="cap">Rep score</span><b id="hScore">&ndash;</b><small>/100</small></div>
+      </div>
+      <div class="tiles" id="repTiles" aria-label="Reps"></div>
+      <div class="stage" id="stage">
+        <video id="vid" playsinline muted preload="auto"></video>
+        <canvas id="ov"></canvas>
+        <div class="rawtag" id="rawTag" hidden></div>
+        <button class="bigplay" id="bigPlay" type="button" aria-label="Play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="chips" id="phaseChips" aria-label="Phase"></div>
+      <div class="transport">
+        <div class="scrub"><input id="scrub" type="range" min="0" max="1" step="0.01" value="0" aria-label="Position"><span class="t num" id="timeTxt">0.0 / 0.0 s</span></div>
+        <div class="ctlrow main">
+          <button class="btn" id="stepBack" type="button" aria-label="Back one frame"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="btn primary" id="playBtn" type="button">Play</button>
+          <button class="btn" id="stepFwd" type="button" aria-label="Forward one frame"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="ctlrow sub">
+          <button class="btn" id="speedBtn" type="button" aria-label="Playback speed">1&times;</button>
+          <button class="btn" id="loopBtn" type="button" aria-pressed="false">Loop this rep</button>
+        </div>
+      </div>
+      <div class="cue" id="cue"><i class="ic"></i><span>Press play</span></div>
+    </div>
+
+    <div class="replay-side">
+      <section class="panel">
+        <h3 id="checksTitle">Rep checks</h3>
+        <div id="checks"></div>
+      </section>
+      <details class="more" id="moreLive">
+        <summary>Live numbers and charts</summary>
+        <div class="inner">
+          <div class="live">
+            <div><div class="speed num"><span id="spd">0.00</span><small>m/s</small></div><div class="dir still" id="spdDir">bar still</div></div>
+            <div id="liveRows"></div>
+          </div>
+          <div class="chartblock" style="margin-top:18px">
+            <h4 id="chartTitle">Bar height</h4>
+            <canvas class="chart" id="chH" aria-label="Bar height over time. Tap to seek."></canvas>
+            <h4>Bar speed</h4>
+            <div class="legend"><span style="--c:var(--up)">Rising</span><span style="--c:var(--down)">Lowering</span></div>
+            <canvas class="chart" id="chV" aria-label="Bar speed over time. Tap to seek."></canvas>
+            <p class="fine" style="margin-top:8px" id="scaleNote"></p>
+          </div>
+          <h4 id="numsTitle" style="margin:18px 0 8px;font:600 15px/1.3 var(--body)">Rep numbers</h4>
+          <div class="nums" id="nums"></div>
+        </div>
+      </details>
+      <details class="more">
+        <summary>Advanced</summary>
+        <div class="inner">
+          <button class="btn small" id="rawBtn" type="button" aria-pressed="false">Raw tracking</button>
+          <p class="fine" style="margin-top:8px">Shows all 33 body points exactly as the tracker found them, with no smoothing.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="screen-history" hidden>
+  <div class="histwrap">
+    <div class="pagehead"><h1>History</h1><p class="lede" id="histSub">Graded sets saved on this device. Videos are never stored.</p></div>
+    <div class="histchart"><h3 id="histChartTitle">Set score over time</h3>
+      <div class="pickrow" id="histLiftPick" role="group" aria-label="Lift filter"></div>
+      <canvas class="chart" id="chHist" style="cursor:default"></canvas>
+    </div>
+    <div class="hist" id="histList"></div>
+    <button class="btn big" id="histNew" type="button">Grade a new set</button>
+  </div>
+</section>
+
+</main>
+<footer class="sitefoot">
+  <p>Automated estimate from one camera angle. Not medical advice. Stop if anything hurts.</p>
+  <p class="links"><a href="index.html">Back to LensD</a><a href="https://kakashihatake06767.github.io/coach-D/" target="_blank" rel="noopener">Coach D</a></p>
+</footer>
+
+<a class="backcd" href="../index.html" aria-label="Back to Coach D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<script>(function(){var b=document.querySelector('.backcd');if(!b)return;var raf=0;
+function fit(){raf=0;b.style.bottom='';var bar=document.querySelector('.actionbar');if(!bar||!bar.offsetParent)return;
+var r=bar.getBoundingClientRect(),br=b.getBoundingClientRect();
+if(br.bottom>r.top-8&&br.top<r.bottom&&r.bottom>0&&r.top<innerHeight){b.style.bottom=Math.round(innerHeight-r.top+12)+'px'}}
+function q(){if(!raf)raf=requestAnimationFrame(fit)}
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',q);
+new MutationObserver(q).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class']});q()})();</script>
+<script src="glass-lens.js"></script>
+<script>GlassLens.auto([
+  {sel:'.liftlist',item:'.liftopt',active:'[aria-pressed="true"]',variant:'over'},
+  {sel:'.seg-tabs',item:'.tab',active:'[aria-selected="true"]',variant:'under',drag:true,follow:true,tone:'lime'},
+  {sel:'#phaseChips',item:'.chip',active:'.on',variant:'under',dur:360,follow:true,tone:'lime'},
+  {sel:'#repTiles',item:'.tile',active:'.cur',variant:'over'},
+  {sel:'.unit-toggle',item:'button',active:'[aria-pressed="true"]',variant:'under',drag:true,follow:true,tone:'lime'},
+  {sel:'#histLiftPick',item:'.btn',active:'[aria-pressed="true"]',variant:'under',follow:true,tone:'lime'}
+]);</script>
+<div class="modal" id="modal" hidden><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="brand.js"></script>
+<script>window.LIFT_RAW_ASSETS = true;</script>
+<script src="mp/pose.js"></script>
+<script src="engine.js"></script>
+<script src="analysis.js"></script>
+<script src="store.js"></script>
+<script src="charts.js"></script>
+<script src="report.js"></script>
+<script src="mp4-muxer.js"></script>
+<script src="story.js"></script>
+<script src="app.js"></script>
+
+<script src="glass-refract.js"></script>
+<script>GlassRefract.init({selector:".btn",blur:1.2});</script>
+<script src="theme.js"></script>
+</body>
+</html>
